@@ -1,0 +1,41 @@
+# Baseline run (Part A3).
+#
+# This is exactly what train.py runs as-is today -- no modification, no
+# auxiliary loss, no extra parameters. Treat this file as the declarative
+# record of the baseline's settings (for the "hyperparameters, training
+# procedure" the research report must state), not something train.py parses
+# at the moment: train.py currently hardcodes these same values directly.
+
+run_name: baseline
+
+model:
+  architecture: StateTracker          # model/state_tracker.py -- unmodified Mamba-1 backbone + task head
+  d_model: 32
+  n_layer: 1
+  d_state: 8
+  expand: 2
+  d_conv: 4
+  vocab_size: 41                      # padded to 48 inside ModelArgs (pad_vocab_size_multiple=8)
+  n_classes: 5
+  expected_param_count: 10149
+
+modification:
+  enabled: false
+
+training:
+  batch_size: 16
+  optimizer: AdamW
+  lr: 0.001
+  num_epochs: 30                      # train.py's NUM_EPOCHS; see README for how this maps
+                                       # to the assignment's suggested 200-300 optimizer updates
+  seed: 0
+  loss: cross_entropy                 # ignore_index=-100, query positions only
+
+data:
+  generator: generate_dataset.py
+  preset: assignment                  # train=4000 @ len 32-128, others @ 500 (see SPLITS in generate_dataset.py)
+  splits: [train, val, test_id, test_ood_256, test_ood_512,
+           stress_gap_512, stress_overwrite_512]
+
+hardware:
+  device: cpu or cuda (auto-detected); see REPRODUCTION.md for the CPU-fallback config

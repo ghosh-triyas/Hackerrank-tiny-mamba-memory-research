@@ -1,0 +1,7 @@
+torch>=2.0
+einops
+pyyaml
+numpy
+pandas
+matplotlib
+pytest

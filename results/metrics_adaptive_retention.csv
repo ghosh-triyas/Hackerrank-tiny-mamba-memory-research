@@ -1,0 +1,14 @@
+split,metric,bucket,value,n
+train,overall_accuracy,,0.98443555346356,63735
+val,overall_accuracy,,0.9689796935343217,8027
+test_id,overall_accuracy,,0.9565361097339283,12102
+test_ood_256,overall_accuracy,,0.939938549602256,23759
+test_ood_512,overall_accuracy,,0.9296072895277208,46752
+stress_gap_512,overall_accuracy,,0.9277530928733229,45912
+stress_gap_512,accuracy_by_probe_gap,511,0.262,500
+stress_overwrite_512,overall_accuracy,,0.9317877070807561,46238
+stress_overwrite_512,accuracy_by_probe_gap,1,1.0,500
+stress_overwrite_512,accuracy_by_overwrite_count,1,1.0,125
+stress_overwrite_512,accuracy_by_overwrite_count,2,1.0,125
+stress_overwrite_512,accuracy_by_overwrite_count,4,1.0,125
+stress_overwrite_512,accuracy_by_overwrite_count,8,1.0,125

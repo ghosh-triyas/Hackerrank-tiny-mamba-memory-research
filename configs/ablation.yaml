@@ -1,0 +1,43 @@
+# Ablation / dosage run (Part C): same Adaptive Retention mechanism as
+# proposed.yaml, with lam increased 10x. Together with baseline.yaml
+# (lam=0, mechanism off) and proposed.yaml (lam=0.05), this gives the
+# required controlled ablation: identical architecture, identical training
+# budget, identical data across all three runs -- lam is the only variable
+# that changes, so any accuracy difference is attributable to it and not to
+# extra capacity, extra training, or a different optimizer.
+
+run_name: ablation
+
+model:
+  architecture: StateTracker
+  d_model: 32
+  n_layer: 1
+  d_state: 8
+  expand: 2
+  d_conv: 4
+  vocab_size: 41
+  n_classes: 5
+  expected_param_count: 10149         # identical to baseline.yaml and proposed.yaml
+
+modification:
+  name: adaptive_retention
+  enabled: true
+  lam: 0.5                            # 10x the dosage used in proposed.yaml
+  mechanism: same as proposed.yaml
+
+training:
+  batch_size: 16
+  optimizer: AdamW
+  lr: 0.001
+  num_epochs: 30
+  seed: 0
+  loss: cross_entropy + lam * aux_loss
+
+data:
+  generator: generate_dataset.py
+  preset: assignment
+  splits: [train, val, test_id, test_ood_256, test_ood_512,
+           stress_gap_512, stress_overwrite_512]
+
+hardware:
+  device: cpu or cuda (auto-detected); see REPRODUCTION.md for the CPU-fallback config

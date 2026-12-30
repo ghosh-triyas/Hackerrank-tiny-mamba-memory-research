@@ -1,0 +1,58 @@
+# Proposed modification run (Part B): Adaptive Retention.
+#
+# Identical architecture and training setup to baseline.yaml -- the only
+# difference is an auxiliary loss term added during training, computed from
+# a forward hook on the backbone's own mixer.dt_proj / A_log (no new
+# parameters, no change to StateTracker.forward() or its output shape):
+#
+#   Abar_mean[b, t]  = mean_{d_in, n} exp(softplus(dt_proj_raw[b,t]) * (-exp(A_log)))
+#   L_aux            = mean over genuine NOOP positions of (1 - Abar_mean)
+#   L_total          = L_task + lam * L_aux
+#
+# Setting lam=0 reduces this exactly to baseline.yaml -- that is what makes
+# it a clean ablation (see ablation.yaml) rather than a separately
+# re-implemented model.
+#
+# NOTE: this file documents the run's settings; it isn't consumed by a
+# --config flag today (train_adaptive_retention.py isn't included in this
+# delivery). If that script takes a --lam argument, pass modification.lam
+# from here; otherwise set it directly in the script per README.md.
+
+run_name: proposed
+
+model:
+  architecture: StateTracker          # same as baseline.yaml -- zero new parameters
+  d_model: 32
+  n_layer: 1
+  d_state: 8
+  expand: 2
+  d_conv: 4
+  vocab_size: 41
+  n_classes: 5
+  expected_param_count: 10149         # unchanged from baseline -- Adaptive Retention adds no parameters
+
+modification:
+  name: adaptive_retention
+  enabled: true
+  lam: 0.05
+  mechanism: >
+    forward hook on backbone.layers[0].mixer.dt_proj capturing the
+    pre-softplus delta logit; aux loss computed from the same A_log/delta
+    the backbone already has, masked to true (pre-padding) NOOP positions only
+
+training:
+  batch_size: 16
+  optimizer: AdamW
+  lr: 0.001
+  num_epochs: 30
+  seed: 0
+  loss: cross_entropy + lam * aux_loss
+
+data:
+  generator: generate_dataset.py
+  preset: assignment
+  splits: [train, val, test_id, test_ood_256, test_ood_512,
+           stress_gap_512, stress_overwrite_512]
+
+hardware:
+  device: cpu or cuda (auto-detected); see REPRODUCTION.md for the CPU-fallback config

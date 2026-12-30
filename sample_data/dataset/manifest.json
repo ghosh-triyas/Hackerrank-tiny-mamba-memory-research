@@ -1,0 +1,88 @@
+{
+  "task": "causal_key_value_tracking",
+  "preset": "assignment",
+  "keys": "ABCDEFGH",
+  "values": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "unset_class": 0,
+  "input_vocabulary_size": 41,
+  "event_encoding": "NOOP=0, SET(A,1..4)=1..4,...,SET(H,1..4)=29..32, QUERY(A..H)=33..40",
+  "non_query_label": null,
+  "seed_offset": 0,
+  "splits": {
+    "train": {
+      "count": 4000,
+      "lengths": [
+        32,
+        128
+      ],
+      "seed": 10601,
+      "mode": "standard",
+      "filename": "train.jsonl.gz"
+    },
+    "val": {
+      "count": 500,
+      "lengths": [
+        32,
+        128
+      ],
+      "seed": 10602,
+      "mode": "standard",
+      "filename": "val.jsonl.gz"
+    },
+    "test_id": {
+      "count": 500,
+      "lengths": [
+        128,
+        128
+      ],
+      "seed": 10603,
+      "mode": "standard",
+      "filename": "test_id.jsonl.gz"
+    },
+    "test_ood_256": {
+      "count": 500,
+      "lengths": [
+        256,
+        256
+      ],
+      "seed": 10604,
+      "mode": "standard",
+      "filename": "test_ood_256.jsonl.gz"
+    },
+    "test_ood_512": {
+      "count": 500,
+      "lengths": [
+        512,
+        512
+      ],
+      "seed": 10605,
+      "mode": "standard",
+      "filename": "test_ood_512.jsonl.gz"
+    },
+    "stress_gap_512": {
+      "count": 500,
+      "lengths": [
+        512,
+        512
+      ],
+      "seed": 10606,
+      "mode": "gap",
+      "filename": "stress_gap_512.jsonl.gz"
+    },
+    "stress_overwrite_512": {
+      "count": 500,
+      "lengths": [
+        512,
+        512
+      ],
+      "seed": 10607,
+      "mode": "overwrite",
+      "filename": "stress_overwrite_512.jsonl.gz"
+    }
+  }
+}
