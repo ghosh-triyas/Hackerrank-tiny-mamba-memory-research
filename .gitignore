@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+
+# Editors
+.vscode/
+
+
+# Local reorg staging -- not part of the submission
+_to_review/
+
+# Stray local exports not part of the assignment -- confirm these are safe to drop
+Netron-9.4.2.dmg
+model_architecture_plot_netron.pt
